@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Kyle 💙</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #aee6ff, #dff6ff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        width: 520px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+        color: #2196f3;
+    }
+
+    p {
+        color: #444;
+        line-height: 1.6;
+    }
+
+    .cat {
+        width: 180px;
+        border-radius: 15px;
+        margin-bottom: 10px;
+    }
+
+    .heart {
+        font-size: 40px;
+        margin: 5px 0;
+    }
+
+    .buttons {
+        margin-top: 30px;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 0 20px;
+    }
+
+    button {
+        flex: 1;
+        border: none;
+        border-radius: 30px;
+        padding: 14px 0;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.25s ease;
+        font-weight: bold;
+    }
+
+    #yesBtn {
+        background: #2196f3;
+        color: white;
+    }
+
+    #noBtn {
+        background: #ff6b6b;
+        color: white;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    #messageBox {
+        display: none;
+        margin-top: 15px;
+        padding: 12px;
+        background: #e3f2fd;
+        border-radius: 10px;
+        color: #1565c0;
+    }
+
+    .final {
+        text-align: center;
+        font-family: Arial;
+        background: linear-gradient(135deg, #aee6ff, #dff6ff);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" src="music.mp3"></audio>
+
+<div class="card">
+
+    <img class="cat"
+         src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif"
+         alt="cute cat">
+
+    <div class="heart">💙</div>
+
+    <h1>Will you forgive me?</h1>
+
+    <p>
+        Kyle, I got carried away with my jokes during our MLBB match.
+        I never meant to hurt you. You're really important to me.
+    </p>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">Yes 💙</button>
+        <button id="noBtn" onclick="sayNo()">No 💔</button>
+    </div>
+
+    <div id="messageBox"></div>
+</div>
+
+<script>
+let noStage = 0;
+let yesScale = 1;
+
+function sayYes() {
+    // 🎵 PLAY MUSIC
+    const music = document.getElementById("bgMusic");
+    music.play();
+
+    document.body.innerHTML = `
+        <div class="final">
+            <div>
+                <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+                     style="width:200px;border-radius:15px;margin-bottom:10px;" />
+
+                <div style="font-size:60px;">💙🐱</div>
+
+                <h1 style="color:#2196f3;">Thank you, Kyle</h1>
+
+                <p style="font-size:18px; color:#444; max-width:400px;">
+                    Thank you, Kyle 💙<br><br>
+
+                    I really appreciate you more than I probably say out loud.
+                    You're not just my teammate in MLBB, you're a real friend I enjoy playing with every time.<br><br>
+
+                    I’m sorry again for my jokes earlier. I didn’t mean any of it in a bad way.<br><br>
+
+                    I hope we’re still good, and I’m really looking forward to more games, more laughs, and more bardagulan with you. 💙
+                </p>
+            </div>
+        </div>
+    `;
+}
+
+function sayNo() {
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const box = document.getElementById("messageBox");
+
+    noStage++;
+
+    yesScale += 0.25;
+    yesBtn.style.transform = `scale(${yesScale})`;
+
+    let size = 1 - (noStage * 0.2);
+    if (size < 0.3) size = 0.3;
+    noBtn.style.transform = `scale(${size})`;
+
+    noBtn.style.position = "relative";
+    noBtn.style.left = (Math.random() * 40 - 20) + "px";
+    noBtn.style.top = (Math.random() * 10 - 5) + "px";
+
+    box.style.display = "block";
+
+    if (noStage === 1) {
+        box.innerText = "Are you sure? 💔";
+    } else if (noStage === 2) {
+        box.innerText = "Really sure? 😢";
+    } else if (noStage === 3) {
+        box.innerText = "Last chance... I miss our games 💙";
+    } else {
+        box.innerText = "I’ll keep waiting for your YES 💙";
+    }
+}
+</script>
+
+</body>
+</html>
